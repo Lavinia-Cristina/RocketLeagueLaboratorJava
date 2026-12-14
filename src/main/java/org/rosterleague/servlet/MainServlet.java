@@ -52,6 +52,7 @@ public class MainServlet extends HttpServlet {
             ejbRequest.createTeamInLeague(new TeamDetails("T3", "Deer", "Bodie"), "L2");
             ejbRequest.createTeamInLeague(new TeamDetails("T4", "Trout", "Truckee"), "L2");
 
+
             ejbRequest.createTeamInLeague(new TeamDetails("T6", "Marmots", "Auburn"), "L3");
             ejbRequest.createTeamInLeague(new TeamDetails("T7", "Bobcats", "Grass Valley"), "L3");
             ejbRequest.createTeamInLeague(new TeamDetails("T8", "Beavers", "Placerville"), "L3");
