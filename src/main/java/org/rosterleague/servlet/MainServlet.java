@@ -1,5 +1,5 @@
 package org.rosterleague.servlet;
-
+import java.util.concurrent.ThreadLocalRandom;
 import java.io.*;
 import java.util.List;
 
@@ -38,6 +38,12 @@ public class MainServlet extends HttpServlet {
             ejbRequest.createLeague(new LeagueDetails("L3", "Foothills", "Soccer"));
             ejbRequest.createLeague(new LeagueDetails("L4", "Alpine", "Snowboarding"));
 
+            //Leagues noi
+            ejbRequest.createLeague(new LeagueDetails("L5", "Champions League", "Soccer"));
+            ejbRequest.createLeague(new LeagueDetails("L6", "UEFA Super Cup", "Soccer"));
+            ejbRequest.createLeague(new LeagueDetails("L7", "FIFA International Cup", "Soccer"));
+
+
             // Teams
             ejbRequest.createTeamInLeague(new TeamDetails("T1", "Honey Bees", "Visalia"), "L1");
             ejbRequest.createTeamInLeague(new TeamDetails("T2", "Gophers", "Manteca"), "L1");
@@ -52,6 +58,13 @@ public class MainServlet extends HttpServlet {
 
             ejbRequest.createTeamInLeague(new TeamDetails("T9", "Penguins", "Incline Village"), "L4");
             ejbRequest.createTeamInLeague(new TeamDetails("T10", "Land Otters", "Tahoe City"), "L4");
+
+            //Teams noi
+            ejbRequest.createTeamInLeague(new TeamDetails("T11", "Real Madrid", "Madrid"), "L5");
+            ejbRequest.createTeamInLeague(new TeamDetails("T12", "Barcelona", "Barcelona"), "L5");
+            ejbRequest.createTeamInLeague(new TeamDetails("T13", "Manchester United", "Manchester"), "L5");
+            ejbRequest.createTeamInLeague(new TeamDetails("T14", "Bayern Munchen", "Munchen"), "L5");
+            ejbRequest.createTeamInLeague(new TeamDetails("T15", "Juventus", "Torino"), "L5");
 
             // Players, Team T1
             ejbRequest.createPlayer("P1", "Phil Jones", "goalkeeper", 100.00);
@@ -165,6 +178,24 @@ public class MainServlet extends HttpServlet {
             ejbRequest.addPlayer("P9", "T6");
             ejbRequest.addPlayer("P7", "T5");
 
+            // Players noi: 5 per echipa, nume P1..P25, salarii random 1000-10000
+            String[] newTeamIds = {"T11", "T12", "T13", "T14", "T15"};
+            String[] positions = {"goalkeeper", "defender", "midfielder", "forward", "defender"};
+            int playerCounter = 1;
+
+            for (String teamId : newTeamIds) {
+                for (int i = 0; i < 5; i++) {
+                    String playerId = "FP" + playerCounter;   // ID unic (P1..P34 sunt deja folosite)
+                    String playerName = "P" + playerCounter;  // Numele cerut: "P1" .. "P25"
+                    double salary = ThreadLocalRandom.current().nextInt(1000, 10001);
+
+                    ejbRequest.createPlayer(playerId, playerName, positions[i], salary);
+                    ejbRequest.addPlayer(playerId, teamId);
+                    playerCounter++;
+                }
+            }
+
+
         } catch (Exception ex) {
             printer.println("Caught an exception: " + ex.getClass() + " : " + ex.getMessage());
             ex.printStackTrace(printer);
@@ -196,6 +227,8 @@ public class MainServlet extends HttpServlet {
             leagueList = ejbRequest.getLeaguesOfPlayer("P28");
             printDetailsList(leagueList);
             printer.println();
+
+
 
         } catch (Exception ex) {
             printer.println("Caught an exception: " + ex.getClass() + " : " + ex.getMessage());
