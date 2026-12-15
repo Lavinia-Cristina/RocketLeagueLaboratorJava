@@ -10,11 +10,15 @@ import org.rosterleague.common.LeagueDetails;
 import org.rosterleague.common.PlayerDetails;
 import org.rosterleague.common.Request;
 import org.rosterleague.common.TeamDetails;
+import org.rosterleague.ejb.TournamentBean;
 
 @WebServlet(name = "mainServlet", value = "/")
 public class MainServlet extends HttpServlet {
     @Inject
     Request ejbRequest;
+
+    @Inject
+    TournamentBean tournamentBean;
 
     PrintWriter printer;
 
