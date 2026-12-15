@@ -71,8 +71,11 @@ public class MainServlet extends HttpServlet {
         printDetailsList(fifaMatches);
 
         List<StandingDetails> fifaStandings = tournamentBean.calculateStandingsAndReward("L7", fifaTeams);
-        printer.println("=== FIFA International Cup Standings ===");
+        printer.println("FIFA International Cup Standings:");
         printStandings("FIFA International Cup", fifaStandings);
+
+
+        
 
         getSomeInfo();
         getMoreInfo();
