@@ -3,6 +3,9 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.io.*;
 import java.util.List;
 
+import org.rosterleague.common.GameDetails;
+import org.rosterleague.ejb.TournamentBean;
+
 import jakarta.inject.Inject;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -10,7 +13,10 @@ import org.rosterleague.common.LeagueDetails;
 import org.rosterleague.common.PlayerDetails;
 import org.rosterleague.common.Request;
 import org.rosterleague.common.TeamDetails;
-import org.rosterleague.ejb.TournamentBean;
+
+
+import java.util.ArrayList;
+import org.rosterleague.common.StandingDetails;
 
 @WebServlet(name = "mainServlet", value = "/")
 public class MainServlet extends HttpServlet {
@@ -29,9 +35,50 @@ public class MainServlet extends HttpServlet {
         printer = response.getWriter();
         response.setContentType("text/plain");
 
+        printer.println("Champions League 10 matches: ");
+        List<GameDetails> Matches = tournamentBean.playLeagueMatches("L5", List.of("T11","T12","T13","T14","T15"));
+        printDetailsList(Matches);
+
+
+        List<String> Teams = List.of("T11", "T12", "T13", "T14", "T15");
+
+        List<StandingDetails> Standings = tournamentBean.calculateStandingsAndReward("L5", Teams);
+        printer.println("Champions League Standings: ");
+        printStandings("Champions League", Standings);
+
+        List<String> uefaTeams = new ArrayList<>();
+        for (int i = 0; i < Standings.size() - 1; i++) {
+            uefaTeams.add(Standings.get(i).getTeamId());
+        }
+
+
+        printer.println("UEFA Super Cup 6 matches:");
+        List<GameDetails> uefaMatches = tournamentBean.playLeagueMatches("L6", uefaTeams);
+        printDetailsList(uefaMatches);
+
+        List<StandingDetails> uefaStandings = tournamentBean.calculateStandingsAndReward("L6", uefaTeams);
+        printer.println("UEFA Super Cup Standings: ");
+        printStandings("UEFA Super Cup", uefaStandings);
+
+        List<String> fifaTeams = new ArrayList<>();
+        for (int i = 0; i < uefaStandings.size() - 1; i++) {
+            fifaTeams.add(uefaStandings.get(i).getTeamId());
+        }
+
+
+        printer.println("FIFA International Cup 3 matches:" );
+        List<GameDetails> fifaMatches = tournamentBean.playLeagueMatches("L7", fifaTeams);
+        printDetailsList(fifaMatches);
+
+        List<StandingDetails> fifaStandings = tournamentBean.calculateStandingsAndReward("L7", fifaTeams);
+        printer.println("=== FIFA International Cup Standings ===");
+        printStandings("FIFA International Cup", fifaStandings);
+
         getSomeInfo();
         getMoreInfo();
         removeInfo();
+
+
     }
 
     private void insertInfo() {
@@ -350,6 +397,18 @@ public class MainServlet extends HttpServlet {
     private void printDetailsList(List list) {
         for (Object details : list) {
             printer.println(details.toString());
+        }
+        printer.println();
+    }
+    private void printStandings(String leagueName, List<StandingDetails> standings) {
+        for (int i = 0; i < standings.size(); i++) {
+            StandingDetails standing = standings.get(i);
+            int place = i + 1;
+            for (PlayerDetails player : standing.getPlayers()) {
+                printer.println("\"" + leagueName + "\", place " + place
+                        + ", \"" + standing.getTeamName() + "\", player "
+                        + player.getName() + " - " + player.getSalary());
+            }
         }
         printer.println();
     }
